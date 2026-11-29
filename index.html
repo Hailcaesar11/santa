@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa's Kindness Ornament</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a5c 50%, #0d2818 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .snow {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="1.5" fill="white" opacity="0.8"/><circle cx="30" cy="25" r="1" fill="white" opacity="0.6"/><circle cx="50" cy="15" r="1.2" fill="white" opacity="0.7"/><circle cx="70" cy="30" r="0.8" fill="white" opacity="0.5"/><circle cx="90" cy="20" r="1.3" fill="white" opacity="0.7"/></svg>');
+            animation: snowfall 20s linear infinite;
+        }
+        @keyframes snowfall { from { background-position: 0 0; } to { background-position: 0 100vh; } }
+        header {
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        header img {
+            max-width: 100%;
+            height: auto;
+            max-height: 300px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 2.8rem;
+            color: #ffd700;
+            text-shadow: 0 0 20px #ff0000, 2px 2px 4px #000;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 1.3rem;
+            color: #ffeb3b;
+            margin-bottom: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        .qr-section {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            border: 3px solid #ffd700;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            backdrop-filter: blur(10px);
+        }
+        .qr-section h2 { color: #ffd700; margin-bottom: 15px; }
+        .qr-section img { width: 200px; height: 200px; border: 5px solid white; border-radius: 10px; }
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px;
+            margin: 30px 0;
+        }
+        .day-btn {
+            background: linear-gradient(145deg, #c41e3a, #8b0000);
+            color: white;
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            padding: 15px 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .day-btn:hover, .day-btn.active {
+            background: linear-gradient(145deg, #ffd700, #ff8c00);
+            color: #8b0000;
+            transform: scale(1.05);
+        }
+        .message-box {
+            background: rgba(0,0,0,0.6);
+            border: 3px solid #ffd700;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            min-height: 300px;
+        }
+        .message-box h3 { color: #ffd700; font-size: 1.8rem; margin-bottom: 15px; }
+        .message-text { font-size: 1.2rem; line-height: 1.8; margin-bottom: 20px; }
+        .kindness-challenge {
+            background: rgba(255,215,0,0.15);
+            border-left: 5px solid #ffd700;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .video-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        video { max-width: 100%; border-radius: 10px; border: 3px solid #ffd700; }
+        .nav-btns { display: flex; gap: 15px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+        .nav-btn {
+            background: #ffd700;
+            color: #8b0000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .nav-btn:hover { background: #fff; }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #aaa;
+            position: relative;
+            z-index: 2;
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .days-grid { grid-template-columns: repeat(5, 1fr); }
+        }
+    </style>
+
+<body>
+    <div class="snow"></div>
+    <header>
+        <img src="imagine_images/f5139391-02cc-43df-8188-0b5d6d1e54f6.jpg" alt="Santa Claus">
+        <h1>🎅 Santa's Kindness Ornament 🎅</h1>
+        <p class="subtitle">Scan the code • Get a new message from Santa • Spread kindness for 25 days</p>
+    </header>
+
+    <div class="container">
+        <div class="qr-section">
+            <h2>📱 Scan This Code</h2>
+            <p>Point your phone camera at the QR code on your ornament (or this one for demo):</p>
+            <img src="santa_qr_code.png" alt="Santa QR Code">
+            <p style="margin-top: 15px; font-size: 0.9rem; color: #ccc;">Each scan unlocks a special video message from Santa asking you to help spread kindness!</p>
+        </div>
+
+        <h2 style="text-align: center; color: #ffd700; margin: 30px 0;">🎄 25 Days of Kindness 🎄</h2>
+        <p style="text-align: center; margin-bottom: 20px;">Click a day to see Santa's message (or scan your code daily starting Dec 1):</p>
+        
+        <div class="days-grid" id="daysGrid"></div>
+
+        <div class="message-box" id="messageBox">
+            <h3>Welcome from the North Pole!</h3>
+            <p class="message-text">Ho ho ho! Click any day above to unlock Santa's special message. Each day brings a new act of kindness to share with the world.</p>
+            <div class="kindness-challenge">
+                <strong>Today's Challenge:</strong> Start by thinking of one person you can be extra kind to today!
+            </div>
+        </div>
+
+        <div class="nav-btns">
+            <button class="nav-btn" onclick="prevDay()">← Previous Day</button>
+            <button class="nav-btn" onclick="nextDay()">Next Day →</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>Inspired by the magic of Christmas kindness. Host this site and print the QR code for your own ornament!</p>
+        <p>Ho ho ho! Merry Christmas from Santa 🎅</p>
+    </footer>
+
+    
+
+    <script>
+        const videoFiles = [
+            "imagine_videos/QgQjM.mp4",
+            "imagine_videos/rPEQs.mp4",
+            "imagine_videos/sM98n.mp4",
+            "imagine_videos/fXoCK.mp4",
+            "imagine_videos/TDKav.mp4",
+            "imagine_videos/3v1xV.mp4",
+            "imagine_videos/T6wTN.mp4",
+            "imagine_videos/qbo0H.mp4",
+            "imagine_videos/1RABr.mp4",
+            "imagine_videos/b37DU.mp4",
+            "imagine_videos/vBTpD.mp4",
+            "imagine_videos/ni2cW.mp4",
+            "imagine_videos/MSEMq.mp4",
+            "imagine_videos/eV9Qk.mp4",
+            "imagine_videos/HJT78.mp4",
+            "imagine_videos/9WKp8.mp4",
+            "imagine_videos/TOVJk.mp4",
+            "imagine_videos/5jKjL.mp4",
+            "imagine_videos/JeLkB.mp4",
+            "imagine_videos/Vqhss.mp4",
+            "imagine_videos/E4ub9.mp4",
+            "imagine_videos/7Y1ae.mp4",
+            "imagine_videos/3WtyO.mp4",
+            "imagine_videos/Z7U2B.mp4",
+            "imagine_videos/vlAGO.mp4"
+        ];
+
+        const messages = [
+            { day: 1, title: "Day 1: The Kindness List", text: "Ho ho ho! Welcome, my little helper! Today I want you to start a kindness list. Write down 5 things you like about yourself and share one with a family member.", challenge: "Make a list of 5 things you like about yourself and share one with a family member." },
+            { day: 2, title: "Day 2: Family Hugs", text: "Hugs spread kindness faster than anything! Today, give everyone in your family a great big hug and tell them one reason you love them.", challenge: "Give every family member a big hug and say something nice about them." },
+            { day: 3, title: "Day 3: Helping Hands", text: "Mrs. Claus says sharing makes the heart grow bigger! Today, help someone at home with a chore without being asked. Maybe set the table, put away toys, or help with dinner.", challenge: "Do one helpful chore for your family without being asked." },
+            { day: 4, title: "Day 4: Thank You Notes", text: "A smile is one of my favorite jobs! Write a short note or draw a picture for someone who has been kind to you. Leave it where they'll find it.", challenge: "Write or draw a thank-you note for someone special." },
+            { day: 5, title: "Day 5: Smile Power", text: "The reindeer say a smile is more powerful than snowflakes! Smile at people you meet today — the cashier, a neighbor, or someone walking by. You might just make their day!", challenge: "Smile and say hello to three people you don't know very well." },
+            { day: 6, title: "Day 6: Thank You", text: "Even Santa gets messy! Help clean up a shared space today — your room, the living room, or the kitchen. A tidy space makes everyone happier!", challenge: "Clean up one area of your home without being asked." },
+            { day: 7, title: "Day 7: Smile Power", text: "A smile is one of my favorite jobs! Smile at people you meet today — the cashier, a neighbor, or someone walking by. You might just make their day!", challenge: "Smile and say hello to three people you don't know very well." },
+            { day: 8, title: "Day 8: Animal Kindness", text: "If you have a pet, give them extra love today. If not, put out some birdseed or help an animal shelter with a donation or kind thought.", challenge: "Do something kind for an animal today (pet, bird, or just wish them well)." },
+            { day: 9, title: "Day 9: Clean Up Magic", text: "Even Santa gets messy! Help clean up a shared space today — your room, the living room, or the kitchen. A tidy space makes everyone happier!", challenge: "Clean up one area of your home without being asked." },
+            { day: 10, title: "Day 10: Listening Ears", text: "Sometimes the best gift is just listening. Ask someone how their day was and really listen to their answer. Give them your full attention — no phones!", challenge: "Have a real conversation where you listen more than you talk." },
+            { day: 11, title: "Day 11: Kindness Cookies", text: "Sharing food is sharing love! Make or share a treat with someone outside your immediate family.", challenge: "Make or share a treat with someone outside your immediate family." },
+            { day: 12, title: "Day 12: Hold the Door", text: "Small acts of kindness matter. Hold the door for someone, let someone go first in line, or help carry something.", challenge: "Do three small polite acts for others today (hold door, let someone go first, etc.)." },
+            { day: 13, title: "Day 13: Draw Kindness", text: "Draw a picture of something kind — people helping each other, animals, or a happy scene. Give the drawing to someone or hang it up.", challenge: "Draw a picture about kindness and give it to someone." },
+            { day: 14, title: "Day 14: Forgive and Forget", text: "Sometimes holding onto anger is heavy — letting go feels like flying with the reindeer! If someone has upset you, try to forgive them today.", challenge: "Forgive someone for something small, or apologize if you've been unkind." },
+            { day: 15, title: "Day 15: Nature Care", text: "The earth needs helpers too! Pick up some litter, water a plant, or just appreciate nature today. Caring for the earth is an activity today!", challenge: "Do one thing to help the environment (pick up trash, water a plant, etc.)." },
+            { day: 16, title: "Day 16: Include Everyone", text: "No one should feel left out at the North Pole! Invite someone to play, sit with someone who is alone, or make sure everyone is included in a situation today.", challenge: "Include someone who might be feeling left out." },
+            { day: 17, title: "Day 17: Patience Practice", text: "Waiting is hard, but Mrs. Claus is very proud of patient children! Practice patience in one situation today without complaining.", challenge: "Practice patience in one situation today without complaining." },
+            { day: 18, title: "Day 18: Secret Kindness", text: "The best kindness is sometimes done quietly. Do one secret act of kindness for someone today.", challenge: "Do one secret act of kindness for someone today." },
+            { day: 19, title: "Day 19: Encourage Others", text: "Tell someone 'You can do it!' or 'I believe in you!' today. Your words can help someone try something new or keep going.", challenge: "Encourage someone who is trying something difficult." },
+            { day: 20, title: "Day 20: Gratitude Day", text: "I'm grateful for all my helpers! Make a list of 10 things you're grateful for and share some.", challenge: "Write or say 10 things you are grateful for." },
+            { day: 21, title: "Day 21: Help a Neighbor", text: "Help a neighbor — say hello, shovel snow, or ask if they need anything. Neighbors are part of the Christmas village.", challenge: "Do something kind for a neighbor." },
+            { day: 22, title: "Day 22: Positive Thoughts", text: "Flip a negative thought into a positive one. Change 'I can't' to 'I'll try.'", challenge: "Catch one negative thought and turn it into a positive one." },
+            { day: 23, title: "Day 23: Christmas Eve Prep", text: "Help prepare for Christmas — wrap a gift, set out cookies for Santa, or help decorate.", challenge: "Help with one Christmas preparation task." },
+            { day: 24, title: "Day 24: Christmas Eve Magic", text: "It's Christmas Eve! Spread extra kindness today. Help set up for Christmas morning or do something special for your family.", challenge: "Do one extra special kind thing for your family today." },
+            { day: 25, title: "Day 25: Merry Christmas!", text: "Merry Christmas! The greatest gift is the kindness you've shared all month. Keep spreading it all year long!", challenge: "Celebrate by doing one more act of kindness today." }
+        ];
+
+        let currentDay = 1;
+
+        function renderDays() {
+            const grid = document.getElementById('daysGrid');
+            grid.innerHTML = '';
+            messages.forEach(m => {
+                const btn = document.createElement('button');
+                btn.className = 'day-btn' + (m.day === currentDay ? ' active' : '');
+                btn.textContent = m.day;
+                btn.onclick = () => showMessage(m.day);
+                grid.appendChild(btn);
+            });
+        }
+
+        function showMessage(day) {
+            currentDay = day;
+            const m = messages.find(x => x.day === day);
+            const box = document.getElementById('messageBox');
+            let videoHtml = '';
+            if (day >= 1 && day <= 25) {
+                videoHtml = `<div class="video-container"><video controls poster="imagine_images/f5139391-02cc-43df-8188-0b5d6d1e54f6.jpg"><source src="${videoFiles[day-1]}" type="video/mp4">Your browser does not support video.</video><p style="font-size:0.9rem; color:#ccc; margin-top:5px;">Santa's message for Day ${day}</p></div>`;
+            }
+            box.innerHTML = `
+                <h3>${m.title}</h3>
+                <p class="message-text">${m.text}</p>
+                <div class="kindness-challenge">
+                    <strong>🎅 Today's Kindness Challenge:</strong><br>${m.challenge}
+                </div>
+                ${videoHtml}
+            `;
+            renderDays();
+        }
+
+        function nextDay() {
+            if (currentDay < 25) showMessage(currentDay + 1);
+        }
+        function prevDay() {
+            if (currentDay > 1) showMessage(currentDay - 1);
+        }
+
+        const today = new Date();
+        if (today.getMonth() === 11 && today.getDate() >= 1 && today.getDate() <= 25) {
+            showMessage(today.getDate());
+        } else {
+            renderDays();
+        }
+    </script>
+</body>
+</html>
